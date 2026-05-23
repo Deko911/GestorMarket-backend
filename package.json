@@ -1,0 +1,12 @@
+{
+  "name": "gestormarket-backend",
+  "version": "1.0.0",
+  "description": "Proyecto de gestion de tienda para metodos de construcción de software, universidad Iberoamericana",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
