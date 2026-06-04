@@ -9,7 +9,8 @@ const ExpectedEnv = z.object({
     HOST_DB: z.string(),
     PORT_DB: z.string(),
     NAME_DB: z.string(),
-    PORT: z.string()
+    PORT: z.string(),
+    JWT_SECRET: z.string()
 })
 
 const Env = {
@@ -18,7 +19,8 @@ const Env = {
     HOST_DB: process.env.HOST_DB,
     PORT_DB: process.env.PORT_DB,
     NAME_DB: process.env.NAME_DB,
-    PORT: process.env.PORT
+    PORT: process.env.PORT,
+    JWT_SECRET: process.env.JWT_SECRET
 }
 
 const result = ExpectedEnv.safeParse(Env)

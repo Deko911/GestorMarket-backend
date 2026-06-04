@@ -1,29 +1,15 @@
 import mysql from "mysql2/promise"
 import config from "./config.js";
 
+const db = mysql.createPool({
+    host: config.HOST_DB,
+    user: config.USER_DB,
+    password: config.PASSWORD_DB,
+    database: config.NAME_DB,
+    port: config.PORT_DB,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
 
-
-/**
- * @returns {Promise<mysql.Connection>}
- */
-async function connectDB() {
-    let connection;
-    try {
-        connection = await mysql.createConnection({
-            host: config.HOST_DB,
-            user: config.USER_DB,
-            password: config.PASSWORD_DB,
-            database: config.NAME_DB,
-            port: config.PORT_DB
-        });
-    } catch (error) {
-        console.error("Error connecting with db: ", error)
-        process.exit(1)
-    }
-    return connection
-}
-
-const db = await connectDB()
-
-export default db
-
+export default db;
